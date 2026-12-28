@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axiom Shift — Invoice</title>
+  <meta property="og:image" content="https://axiomshift.io/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://axiomshift.io/images/og-image.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    background: #ffffff;
+    color: #1a1a1a;
+    width: 800px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  /* ── OUTER BORDER ── */
+  .page {
+    border: 1px solid #e0e0e0;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 40px 52px 32px;
+    border-bottom: 3px solid #1a1a1a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .logo {
+    height: 52px;
+    width: auto;
+  }
+
+  .header-right {
+    text-align: right;
+  }
+
+  .invoice-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1a1a1a;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+
+  .invoice-number {
+    font-size: 13px;
+    color: #888;
+    margin-top: 8px;
+    font-weight: 400;
+  }
+
+  .invoice-number span {
+    color: #1a1a1a;
+    font-weight: 600;
+  }
+
+  /* ── BODY ── */
+  .body {
+    padding: 40px 52px 48px;
+  }
+
+  /* ── META ROW ── */
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 36px;
+    gap: 40px;
+  }
+
+  .meta-block {}
+  .meta-block .meta-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #BB0E14;
+    font-weight: 700;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #BB0E14;
+    display: inline-block;
+  }
+
+  .meta-block .meta-value {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.9;
+  }
+
+  .meta-block .meta-value strong {
+    color: #1a1a1a;
+    font-weight: 700;
+    display: block;
+  }
+
+  .meta-block .meta-value span {
+    display: block;
+  }
+
+  /* ── DATES ── */
+  .dates-row {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 36px;
+    padding: 16px 20px;
+    background: #f8f8f8;
+    border-left: 3px solid #BB0E14;
+  }
+
+  .date-item {}
+  .date-item .date-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #888;
+    font-weight: 600;
+  }
+  .date-item .date-value {
+    font-size: 14px;
+    color: #1a1a1a;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  /* ── LINE ITEMS TABLE ── */
+  .table-section {}
+  .table-header {
+    display: grid;
+    grid-template-columns: 1fr 80px 110px 120px;
+    padding: 10px 0;
+    border-bottom: 2px solid #1a1a1a;
+    margin-bottom: 2px;
+  }
+  .table-header span {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #666;
+    font-weight: 700;
+  }
+  .table-header span:last-child { text-align: right; }
+  .table-header span:nth-child(2),
+  .table-header span:nth-child(3) { text-align: center; }
+
+  .table-row {
+    display: grid;
+    grid-template-columns: 1fr 80px 110px 120px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e8e8e8;
+    align-items: center;
+  }
+  .table-row .desc {
+    font-size: 13px;
+    color: #333;
+  }
+  .table-row .qty,
+  .table-row .rate {
+    font-size: 13px;
+    color: #555;
+    text-align: center;
+  }
+  .table-row .amount {
+    font-size: 13px;
+    color: #1a1a1a;
+    text-align: right;
+    font-weight: 600;
+  }
+
+  /* ── TOTALS ── */
+  .totals {
+    display: flex;
+    justify-content: flex-end;
+    margin: 16px 0 40px;
+  }
+  .totals-table {
+    width: 280px;
+  }
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid #e8e8e8;
+  }
+  .total-row .total-label {
+    font-size: 12px;
+    color: #777;
+  }
+  .total-row .total-amount {
+    font-size: 13px;
+    color: #333;
+  }
+  .total-row.grand-total {
+    border-bottom: 3px solid #1a1a1a;
+    border-top: 2px solid #1a1a1a;
+    margin-top: 4px;
+    padding-top: 10px;
+  }
+  .total-row.grand-total .total-label {
+    font-size: 15px;
+    color: #1a1a1a;
+    font-weight: 800;
+  }
+  .total-row.grand-total .total-amount {
+    font-size: 18px;
+    color: #BB0E14;
+    font-weight: 800;
+  }
+
+  /* ── PAYMENT + NOTES ── */
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding-top: 32px;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .footer-section {}
+  .footer-section .section-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #BB0E14;
+    font-weight: 700;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #BB0E14;
+    display: inline-block;
+  }
+  .footer-section .section-value {
+    font-size: 13px;
+    color: #444;
+    line-height: 2;
+  }
+  .footer-section .section-value .row {
+    display: flex;
+    gap: 8px;
+  }
+  .footer-section .section-value .row .key {
+    color: #888;
+    min-width: 110px;
+  }
+  .footer-section .section-value .row .val {
+    color: #1a1a1a;
+    font-weight: 500;
+  }
+
+  .footer-section .note-text {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.7;
+    margin-top: 4px;
+  }
+
+  /* ── FOOTER BAR ── */
+  .footer-bar {
+    background: #1a1a1a;
+    padding: 14px 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-bar .fb-left {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 2px;
+  }
+  .footer-bar .fb-right {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.5px;
+  }
+  .footer-bar .fb-right a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { width: 100%; margin: 0; background: #fff; }
+    .page { border: none; }
+    .footer-bar { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .dates-row { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .table-header, .total-row.grand-total { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══ HEADER ═══ -->
+  <div class="header">
+    <div class="header-left">
+      <img class="logo" src="https://raw.githubusercontent.com/dav-kav/axiom-shift/master/images/invoice-logo.jpg" alt="Axiom Shift">
+    </div>
+    <div class="header-right">
+      <div class="invoice-title">INVOICE</div>
+      <div class="invoice-number">No. <span>[INV-001]</span></div>
+    </div>
+  </div>
+
+  <!-- ═══ BODY ═══ -->
+  <div class="body">
+
+    <!-- Meta: Bill To / From -->
+    <div class="meta-row">
+      <div class="meta-block">
+        <div class="meta-label">Bill To</div>
+        <div class="meta-value">
+          <strong>[Client Name]</strong>
+          <span>[Client Address]</span>
+          <span>[City, State ZIP]</span>
+          <span>[client@email.com]</span>
+        </div>
+      </div>
+      <div class="meta-block" style="text-align: right;">
+        <div class="meta-label">From</div>
+        <div class="meta-value">
+          <strong>Axiom Shift</strong>
+          <span>[Your Street Address]</span>
+          <span>[City, State ZIP]</span>
+          <span>contact@axiomshift.io</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dates -->
+    <div class="dates-row">
+      <div class="date-item">
+        <div class="date-label">Issue Date</div>
+        <div class="date-value">[MM / DD / YYYY]</div>
+      </div>
+      <div class="date-item">
+        <div class="date-label">Due Date</div>
+        <div class="date-value">[MM / DD / YYYY]</div>
+      </div>
+      <div class="date-item">
+        <div class="date-label">Payment Terms</div>
+        <div class="date-value">Net 30</div>
+      </div>
+    </div>
+
+    <!-- Line Items -->
+    <div class="table-section">
+      <div class="table-header">
+        <span>Description</span>
+        <span>Qty</span>
+        <span>Unit Price</span>
+        <span>Amount</span>
+      </div>
+
+      <div class="table-row">
+        <span class="desc">[Service or product description]</span>
+        <span class="qty">1</span>
+        <span class="rate">$0.00</span>
+        <span class="amount">$0.00</span>
+      </div>
+      <div class="table-row">
+        <span class="desc"></span>
+        <span class="qty"></span>
+        <span class="rate"></span>
+        <span class="amount"></span>
+      </div>
+      <div class="table-row">
+        <span class="desc"></span>
+        <span class="qty"></span>
+        <span class="rate"></span>
+        <span class="amount"></span>
+      </div>
+      <div class="table-row">
+        <span class="desc"></span>
+        <span class="qty"></span>
+        <span class="rate"></span>
+        <span class="amount"></span>
+      </div>
+      <div class="table-row">
+        <span class="desc"></span>
+        <span class="qty"></span>
+        <span class="rate"></span>
+        <span class="amount"></span>
+      </div>
+    </div>
+
+    <!-- Totals -->
+    <div class="totals">
+      <div class="totals-table">
+        <div class="total-row">
+          <span class="total-label">Subtotal</span>
+          <span class="total-amount">$0.00</span>
+        </div>
+        <div class="total-row">
+          <span class="total-label">Tax (0%)</span>
+          <span class="total-amount">$0.00</span>
+        </div>
+        <div class="total-row grand-total">
+          <span class="total-label">Total Due</span>
+          <span class="total-amount">$0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment + Notes -->
+    <div class="footer-grid">
+      <div class="footer-section">
+        <div class="section-label">Payment Details</div>
+        <div class="section-value">
+          <div class="row"><span class="key">Bank</span><span class="val">[Bank Name]</span></div>
+          <div class="row"><span class="key">Account Name</span><span class="val">[Account Name]</span></div>
+          <div class="row"><span class="key">Account No.</span><span class="val">[Account Number]</span></div>
+          <div class="row"><span class="key">Routing No.</span><span class="val">[Routing Number]</span></div>
+        </div>
+      </div>
+      <div class="footer-section">
+        <div class="section-label">Notes</div>
+        <div class="section-value">
+          <p class="note-text">Thank you for your business! Please include the invoice number with your payment. Questions? Reach us at contact@axiomshift.io.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══ FOOTER BAR ═══ -->
+  <div class="footer-bar">
+    <span class="fb-left">AXIOM SHIFT</span>
+    <span class="fb-right"><a href="mailto:contact@axiomshift.io">contact@axiomshift.io</a> · axiomshift.io</span>
+  </div>
+
+</div>
+</body>
+</html>
