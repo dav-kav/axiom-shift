@@ -65,6 +65,22 @@
     });
   }
 
+  /* ---------- Unwired forms ----------
+     The contact form and the order-tracking lookup are not connected yet, so
+     they must not submit. The submit button is also disabled; this is the
+     belt-and-braces stop for the Enter key and for a future enable.
+     Kept in JS rather than an inline onsubmit handler so the pages stay
+     free of inline event handlers. */
+  function initNoSubmitForms() {
+    var forms = document.querySelectorAll('form[data-no-submit]');
+    Array.prototype.forEach.call(forms, function (form) {
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        return false;
+      });
+    });
+  }
+
   /* ---------- Sample player (placeholder until audio exists) ---------- */
   function initSamplePlayer() {
     var buttons = document.querySelectorAll('.sample-play');
@@ -87,6 +103,7 @@
     initFaq();
     initNav();
     initPrototypeNotice();
+    initNoSubmitForms();
     initSamplePlayer();
   }
 

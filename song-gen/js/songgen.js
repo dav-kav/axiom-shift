@@ -1098,7 +1098,7 @@
     const head = el('div', { class: 'flex-between mb-16' });
     head.innerHTML = '<div><div class="card-hint">Working title</div><h3>' + esc(p.title) + '</h3></div>' +
       '<div class="wrap-flex">' +
-      '<span class="pill pill-amber">' + esc(p.approxDuration) + '</span>' +
+      '<span class="pill pill-accent">' + esc(p.approxDuration) + '</span>' +
       '<span class="pill">' + esc(p.structure) + '</span>' +
       '</div>';
     root.appendChild(head);
@@ -1171,7 +1171,7 @@
       S.preview = await composePreview();
       save(); render();
     });
-    const go = el('button', { class: 'btn btn-amber btn-lg', type: 'button' }, 'Approve & continue →');
+    const go = el('button', { class: 'btn btn-accent btn-lg', type: 'button' }, 'Approve & continue →');
     go.addEventListener('click', () => { S.screen = 'checkout'; save(); render(); });
     act.appendChild(back);
     act.appendChild(regen);
@@ -1232,7 +1232,7 @@
     payNote.innerHTML = '<span class="notice-icon">◆</span><span>Prototype — no payment is collected. In production this is a Stripe Checkout session tied to a separate entity.</span>';
     right.appendChild(payNote);
 
-    const payBtn = el('button', { class: 'btn btn-amber btn-lg btn-block', type: 'button' },
+    const payBtn = el('button', { class: 'btn btn-accent btn-lg btn-block', type: 'button' },
       'Pay $' + priceBreakdown().total + ' and start production');
     payBtn.addEventListener('click', () => {
       S.screen = 'production';
@@ -1272,7 +1272,7 @@
       '<h2>Making your song</h2><p>Six checks run before anything is released. You can leave this page — we\'ll email you when it\'s ready.</p>'));
 
     const meter = el('div', { class: 'mb-24' });
-    meter.innerHTML = '<div class="flex-between mb-8"><span class="card-hint">Overall progress</span><span class="pill pill-amber" id="sg-prog-pill">Working</span></div>' +
+    meter.innerHTML = '<div class="flex-between mb-8"><span class="card-hint">Overall progress</span><span class="pill pill-accent" id="sg-prog-pill">Working</span></div>' +
       '<div class="meter"><div class="meter-fill" id="sg-meter" style="width:0%"></div></div>';
     root.appendChild(meter);
 
@@ -1337,7 +1337,7 @@
           ? '<strong>Passed with a flag.</strong> The name pronunciation could not be machine-verified, so a human listened before release. That is the gate working as designed.'
           : '<strong>All six gates passed.</strong> The render is ready.') +
         '</span></div>';
-      const btn = el('button', { class: 'btn btn-amber btn-lg', type: 'button' }, 'Open the private page →');
+      const btn = el('button', { class: 'btn btn-accent btn-lg', type: 'button' }, 'Open the private page →');
       btn.addEventListener('click', () => { S.screen = 'delivery'; save(); render(); });
       done.appendChild(btn);
       root.appendChild(done);
@@ -1371,7 +1371,7 @@
       const pill = $('#sg-prog-pill');
       if (pill) {
         if (stage >= total) { pill.textContent = 'Ready'; pill.className = 'pill pill-ok'; }
-        else { pill.textContent = 'Working'; pill.className = 'pill pill-amber'; }
+        else { pill.textContent = 'Working'; pill.className = 'pill pill-accent'; }
       }
       // timeline
       const stages = $$('.pl-stage');
@@ -1551,7 +1551,7 @@
         n.innerHTML = '<span class="notice-icon">✕</span><span>' + errs.length + ' thing' + (errs.length > 1 ? 's' : '') + ' still needed on this step.</span>';
         nextWrap.appendChild(n);
       }
-      const next = el('button', { class: 'btn btn-amber', type: 'button' },
+      const next = el('button', { class: 'btn btn-accent', type: 'button' },
         S.step === 6 ? 'Preview the lyrics →' : 'Continue →');
       next.addEventListener('click', async () => {
         if (validateStep(S.step).length) return;
