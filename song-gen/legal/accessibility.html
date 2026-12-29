@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- PROTOTYPE: "Song-Gen" is a placeholder brand. A final product name is still being decided. -->
+  <!-- PROTOTYPE: support@axiomshift.io is a placeholder contact address pending real mailbox setup. -->
+  <meta name="description" content="Song-Gen accessibility statement: our commitment, the current conformance status, supported features, known limitations, and how to give feedback.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Accessibility — Song-Gen by Axiom Shift</title>
+  <link rel="icon" type="image/png" href="../../images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="wrap">
+        <div class="site-header-inner">
+          <a class="site-brand" href="../">
+            <span class="brand-mark">♪</span>
+            <span class="brand-text">Song-Gen<small>by Axiom Shift</small></span>
+          </a>
+          <nav class="site-nav" aria-label="Main">
+            <a href="../how-it-works/">How It Works</a>
+            <a href="../pricing/">Pricing</a>
+            <a href="../faq/">FAQ</a>
+            <a href="../occasions/">Occasions</a>
+          </nav>
+          <a class="btn btn-primary btn-sm" href="../create/">Start My Song</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow">Legal</p>
+          <h1 class="hero-title">Accessibility</h1>
+          <p class="hero-sub">Last updated: December 28, 2026</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <section class="prose stack">
+            <h2>1. Our commitment</h2>
+            <p>Song-Gen exists to make someone feel seen. A service that cannot be used by everyone it is meant for fails at the thing it is doing. We are committed to making Song-Gen usable by as many people as possible, including people who use screen readers, keyboard navigation, magnification, speech input, or a captions track.</p>
+            <p>We also believe accessibility is not only a compliance checkbox. A personal song is a gift for one person, and the person giving it should be able to do so without fighting the tooling.</p>
+
+            <h2>2. Conformance status</h2>
+            <p><strong>No formal WCAG conformance claim has yet been audited.</strong> We have not commissioned or completed a third-party WCAG audit, and we therefore make no claim of conformance — partial or full — to any WCAG version. That is an honest statement, not a hedge: making a conformance claim we have not tested would be worth nothing.</p>
+            <p>What we can say:</p>
+            <ul>
+              <li>The site is <strong>built with an intended target of WCAG 2.1 Level AA</strong>. That is the standard we are designing against, and it is what we will audit against before launch.</li>
+              <li>This is a <strong>prototype</strong>. The site is still being built, the design will change, and an accessibility audit has not happened yet. We would rather publish this page now, with the gaps listed, than publish it later and imply the work was done.</li>
+              <li>We plan a formal audit before launch, and we plan to publish the result here, including any failures we did not fix.</li>
+            </ul>
+
+            <h2>3. Features and support</h2>
+            <p>The following features exist or are planned to make the service usable without a recording, without audio, or with assistive technology.</p>
+
+            <h3>Pronunciation recording, with a typed alternative</h3>
+            <p>The pronunciation step asks you to record the recipient's name so it is sung correctly. <strong>Recording is never required.</strong> If you cannot record, do not want to record, or are using a device that makes recording difficult, you can type the name and, if it needs help, spell it phonetically — for example "Vikram" written as "Vee-krum". We will use that instead, and we will ask you to confirm the result on the preview before we render.</p>
+            <p>We will also accept a written pronunciation guide in the notes field of the intake form.</p>
+
+            <h3>Free lyric preview as text</h3>
+            <p>Before you buy, you get the full lyrics as text on screen and in the preview email. You do not need audio to check the facts, the name, the spelling, or the wording — you can read it. That also means the preview is usable with a screen reader, at any zoom level, and without hearing a single note.</p>
+
+            <h3>Lyrics and transcripts</h3>
+            <p>Every delivered song comes with its lyrics as text. If your browser, email client, or screen reader struggles with the audio file itself, the words are always available as text alongside it. Where a video or visual accompanies a song, we supply a text description and captions.</p>
+
+            <h3>Alternative formats on request</h3>
+            <p>If the default delivery format is not usable for you — for example you need the audio in a specific file type, a slower tempo version, an instrumental version, or a text-only version of the song — ask us and we will try to provide it. This is a request, not a guarantee of every format, but we will always tell you honestly what is possible.</p>
+
+            <h3>Other accessibility measures</h3>
+            <ul>
+              <li>Semantic HTML, with landmarks and a logical heading order, so screen readers can navigate the site.</li>
+              <li>Keyboard operability for every interactive element, with a visible focus indicator.</li>
+              <li>Text and interface colours chosen for contrast, and layout that reflows on small screens without horizontal scrolling.</li>
+              <li>Form fields with real labels and error messages that describe what to fix, not just "invalid".</li>
+              <li>Audio that does not autoplay.</li>
+            </ul>
+
+            <h2>4. Known limitations</h2>
+            <p>As of this date, these are the known problems. We are listing them because a limitations list that is empty is either a lie or a sign nobody looked.</p>
+            <ul>
+              <li><strong>No audit has been performed.</strong> Nothing on this page has been validated by an accessibility specialist or by automated testing beyond our development checks.</li>
+              <li><strong>Audio quality and pronunciation can be wrong.</strong> The render is automated. Names can be mispronounced even with a recording, which is one reason we offer unlimited revisions and a money-back guarantee.</li>
+              <li><strong>The pronunciation recorder has no fully equivalent alternative yet.</strong> The typed phonetic spelling path exists and works, but it asks more of the buyer than a recording does.</li>
+              <li><strong>Captions and transcripts are text-only.</strong> We do not yet produce word-level timed captions for audio, and we do not produce a text description of the sung performance itself.</li>
+              <li><strong>Some visual effects are not yet exposed to assistive technology</strong>, including the waveform visualisations in the player and the progress indication during rendering.</li>
+              <li><strong>Colour contrast in a few components is below the intended target</strong>, specifically the dimmed secondary text in the footer and in a few input helper lines. This is a known miss, not an oversight.</li>
+              <li><strong>No sign-language video or audio description</strong> of the site is available.</li>
+              <li><strong>The private song page</strong> has not been tested with a screen reader in a real order flow yet.</li>
+            </ul>
+
+            <h2>5. Continuous improvement</h2>
+            <p>Accessibility at Song-Gen is ongoing work, not a launch checkbox. Our plan:</p>
+            <ul>
+              <li>Automated accessibility checks on every build, plus a manual pass with a keyboard and a screen reader.</li>
+              <li>A formal WCAG 2.1 AA audit by an independent auditor before launch, with the report published here — including what we failed.</li>
+              <li>A standing place in the issue tracker for accessibility defects, treated as a bug, not an enhancement.</li>
+              <li>Regression checks when we redesign anything, since accessibility regressions usually happen during redesigns.</li>
+              <li>This page updated whenever the status or the known limitations change, with the date at the top reflecting the last update.</li>
+            </ul>
+
+            <h2>6. Feedback and contact</h2>
+            <p>If something on this site is hard or impossible for you to use, we want to hear it. Tell us what you were trying to do, which page you were on, and what happened — and if you can, the browser and assistive technology you were using.</p>
+            <p><strong>We will respond to every accessibility message within 5 business days.</strong> Where the fix is small we will make it and tell you it is done. Where it is larger, we will say so, give you a rough timeline, and stay in contact until it is fixed. If we cannot meet the timeline, we will tell you that too rather than go quiet.</p>
+            <p>Email <a href="mailto:support@axiomshift.io">support@axiomshift.io</a> with "Accessibility" in the subject line.</p>
+            <p>Song-Gen is operated by Axiom Shift LLC, a Delaware limited liability company (registered address to be confirmed).</p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">♪ Song-Gen</div>
+            <p class="tiny text-dim">A personalized song, made for one person.<br>Built on <a href="https://axiomshift.io">axiomshift.io</a> by Axiom Shift.</p>
+          </div>
+          <div>
+            <h4>Product</h4>
+            <ul>
+              <li><a href="../how-it-works/">How It Works</a></li>
+              <li><a href="../pricing/">Pricing</a></li>
+              <li><a href="../occasions/">Occasions</a></li>
+              <li><a href="../samples/">Samples</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Support</h4>
+            <ul>
+              <li><a href="../faq/">FAQ</a></li>
+              <li><a href="../contact/">Contact</a></li>
+              <li><a href="../track/">Track an Order</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms of Service</a></li>
+              <li><a href="refund.html">Refund Policy</a></li>
+              <li><a href="accessibility.html">Accessibility</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Axiom Shift LLC. All rights reserved.</span>
+          <span class="tiny text-dim">Prototype — no payments are collected and no audio is rendered.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -3,53 +3,444 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Song-Gen prototype — a personalized song made from a name, an occasion, and the small things only they would remember.">
+  <meta name="description" content="Song-Gen turns your memories into a one-of-a-kind personalized song — original lyrics written around a name, a story, and the moments only you would remember.">
   <meta name="robots" content="noindex, nofollow">
-  <title>Song-Gen (prototype)</title>
+  <title>Song-Gen — Turn your story into a song</title>
 
   <link rel="icon" type="image/png" href="../images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/songgen.css">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
   <div class="page">
-
-    <header class="sg-header">
+    <header class="site-header">
       <div class="wrap">
-        <div class="sg-header-inner">
-          <a class="sg-brand" href="../">
-            <span class="sg-brand-mark">♪</span>
-            <span class="sg-brand-text">
-              Song-Gen
-              <small>prototype</small>
-            </span>
+        <div class="site-header-inner">
+          <a class="site-brand" href="./">
+            <span class="brand-mark">♪</span>
+            <span class="brand-text">Song-Gen<small>by Axiom Shift</small></span>
           </a>
-          <div class="sg-header-actions">
-            <span class="pill pill-warn" title="This is a working prototype. No payments are collected and no audio is rendered.">PROTOTYPE</span>
-            <button class="btn btn-ghost btn-sm" id="sg-reset" type="button">Reset</button>
-          </div>
+          <nav class="site-nav" aria-label="Main">
+            <a href="how-it-works/">How It Works</a>
+            <a href="pricing/">Pricing</a>
+            <a href="faq/">FAQ</a>
+            <a href="occasions/">Occasions</a>
+          </nav>
+          <a class="btn btn-primary btn-sm" href="create/">Start My Song</a>
         </div>
       </div>
     </header>
 
-    <main class="page-body">
-      <div id="sg-stepper-wrap" class="wrap">
-        <div class="stepper" id="sg-stepper"></div>
-      </div>
-      <div id="sg-app" class="wrap"></div>
+    <main class="site-main">
+
+      <!-- ============ HERO ============ -->
+      <section class="hero wrap">
+        <span class="eyebrow">Original lyrics. Written for one person.</span>
+        <h1 class="hero-title">Turn your story into a song they'll never forget</h1>
+        <p class="hero-sub">
+          Answer a few questions about someone you love. We write original lyrics around their
+          name, your shared memories, and the moment you want them to feel — then produce it into
+          a finished, professionally produced song they can play forever.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="create/">Start My Song</a>
+          <a class="btn btn-outline btn-lg" href="how-it-works/">See How It Works</a>
+        </div>
+        <p class="tiny text-dim mt-md">
+          Free lyric preview · Takes about 5 minutes · No account required
+        </p>
+      </section>
+
+      <!-- ============ REACTIONS ============ -->
+      <section class="section section-alt">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title">See How People React</h2>
+            <p class="section-sub">
+              A song that names the moment, the person, and the thing only you would remember —
+              tends to land harder than expected.
+            </p>
+          </div>
+          <div class="grid-3">
+            <div class="quote">
+              <div class="stars">★★★★★</div>
+              <p class="quote-text">"So sweet. Brought me to tears, and the song wasn't for me."</p>
+              <span class="quote-by">— Prototype testimonial placeholder</span>
+            </div>
+            <div class="quote">
+              <div class="stars">★★★★★</div>
+              <p class="quote-text">"Thanks for saying what I could not explain. Made our anniversary that much more special."</p>
+              <span class="quote-by">— Prototype testimonial placeholder</span>
+            </div>
+            <div class="quote">
+              <div class="stars">★★★★★</div>
+              <p class="quote-text">"The absolute best gift. It sounds like them — it sounds like us."</p>
+              <span class="quote-by">— Prototype testimonial placeholder</span>
+            </div>
+          </div>
+          <p class="tiny text-dim center mt-md">
+            These are placeholders. Real customer reviews publish only after real songs ship.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 4 STEPS ============ -->
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Four steps</span>
+            <h2 class="section-title">From your memories to a finished song</h2>
+            <p class="section-sub">
+              No music knowledge, no writing, no melody to hum. Just the story you want told.
+            </p>
+          </div>
+          <div class="step-grid">
+            <div class="card step-card">
+              <div class="step-num">1</div>
+              <h3>Share your story</h3>
+              <p>
+                Answer a few plain-English questions: who the song is for, the occasion, the style
+                you want, and the small specific memories that make the story yours.
+              </p>
+            </div>
+            <div class="card step-card">
+              <div class="step-num">2</div>
+              <h3>Read your free preview</h3>
+              <p>
+                See the actual lyrics before you pay a cent — plus the production direction we
+                intend to use. Regenerate or edit anything that isn't right.
+              </p>
+            </div>
+            <div class="card step-card">
+              <div class="step-num">3</div>
+              <h3>We write and produce</h3>
+              <p>
+                The lyrics are shaped into a full arrangement — melody, instrumentation, and
+                vocals in the style you picked — then run through a six-gate quality check.
+              </p>
+            </div>
+            <div class="card step-card">
+              <div class="step-num">4</div>
+              <h3>Deliver and share</h3>
+              <p>
+                You get a private song page to stream, keep, and share with anyone you choose.
+                It stays up forever, and the gift stays a surprise.
+              </p>
+            </div>
+          </div>
+          <div class="center mt-lg">
+            <a class="btn btn-primary btn-lg" href="create/">Start My Song</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WHAT'S INCLUDED ============ -->
+      <section class="section section-alt">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title">What every song includes</h2>
+            <p class="section-sub">The same core on every order. No tiered-goods business model.</p>
+          </div>
+          <div class="grid-3">
+            <div class="card feature">
+              <h3>Personalized lyrics</h3>
+              <p>
+                An original song written from your answers — names, memories, and the moments that
+                matter. Not a template with a name dropped in.
+              </p>
+            </div>
+            <div class="card feature">
+              <h3>Professional production</h3>
+              <p>
+                Full vocals and instrumentation in the genre you choose, quality-checked before it
+                ever reaches your inbox.
+              </p>
+            </div>
+            <div class="card feature">
+              <h3>A private song page</h3>
+              <p>
+                Stream instantly, share with a link, and come back to it any time. The recipient
+                doesn't need an account.
+              </p>
+            </div>
+            <div class="card feature">
+              <h3>Unlimited revisions</h3>
+              <p>
+                If a lyric, a name, or a vibe isn't right, request a change from your song page.
+                Revisions are free and we keep going until you're happy.
+              </p>
+            </div>
+            <div class="card feature">
+              <h3>Free lyric preview</h3>
+              <p>
+                Read the lyrics and the production direction before you pay. It's the cheapest
+                part of the whole process, so we don't charge for it.
+              </p>
+            </div>
+            <div class="card feature">
+              <h3>Pronunciation guarantee</h3>
+              <p>
+                We check how the name is actually sung. If we get it wrong, that's on us — we redo
+                it free.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WHY WE DO IT DIFFERENTLY ============ -->
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Why it works</span>
+            <h2 class="section-title">The name is the whole product</h2>
+            <p class="section-sub">
+              A personalized song is only good if it sounds like it was made for that person. So the
+              name, the memories, and the pronunciation get treated as hard requirements — not
+              nice-to-haves.
+            </p>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>We record the pronunciation</h3>
+              <p>
+                Names get mangled. "Allen" becomes "Al-en." So the first thing we ask for is a
+                short pronunciation recording — your own voice saying the name the way you say
+                it. That kills the mistake at the source instead of catching it later.
+              </p>
+              <p class="tiny text-dim">
+                If you'd rather not record, you can type a phonetic hint instead — it just means we
+                check it manually instead.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Your must-includes are checked, not hoped for</h3>
+              <p>
+                Mark a phrase as <strong>verbatim</strong> and it becomes a hard gate in our
+                quality check. The preview shows you exactly which of your required phrases landed
+                and which didn't, before you pay.
+              </p>
+              <p class="tiny text-dim">
+                The same gate runs on the finished audio: clipping, loudness, structure, lyric
+                coverage, and the name itself.
+              </p>
+            </div>
+          </div>
+          <div class="center mt-lg">
+            <a class="btn btn-outline" href="how-it-works/">The full walkthrough</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ OCCASIONS ============ -->
+      <section class="section section-alt">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title">A song for every occasion</h2>
+            <p class="section-sub">
+              Pick the occasion that fits — each page covers what makes that kind of song work.
+            </p>
+          </div>
+          <div class="occasion-grid">
+            <a class="occasion-card" href="occasions/birthday/">
+              <span class="occasion-icon">🎂</span>
+              <h3>Birthday</h3>
+              <p>The year they turned another one, set to music.</p>
+            </a>
+            <a class="occasion-card" href="occasions/anniversary/">
+              <span class="occasion-icon">💍</span>
+              <h3>Anniversary</h3>
+              <p>Your years together, in the song you never had.</p>
+            </a>
+            <a class="occasion-card" href="occasions/wedding/">
+              <span class="occasion-icon">💒</span>
+              <h3>Wedding</h3>
+              <p>First dances, vows, and parent dedications.</p>
+            </a>
+            <a class="occasion-card" href="occasions/memorial/">
+              <span class="occasion-icon">🕊️</span>
+              <h3>Memorial &amp; Tribute</h3>
+              <p>A gentle tribute that keeps their story close.</p>
+            </a>
+            <a class="occasion-card" href="occasions/christmas/">
+              <span class="occasion-icon">🎄</span>
+              <h3>Christmas</h3>
+              <p>Your family's holiday, in their own words.</p>
+            </a>
+            <a class="occasion-card" href="occasions/for-mom/">
+              <span class="occasion-icon">🌷</span>
+              <h3>For Mom</h3>
+              <p>A song that tells her story.</p>
+            </a>
+            <a class="occasion-card" href="occasions/for-dad/">
+              <span class="occasion-icon">🧭</span>
+              <h3>For Dad</h3>
+              <p>For the man who says little and means everything.</p>
+            </a>
+            <a class="occasion-card" href="occasions/thank-you/">
+              <span class="occasion-icon">🙏</span>
+              <h3>Thank You</h3>
+              <p>For the teacher, coach, or friend who showed up.</p>
+            </a>
+            <a class="occasion-card" href="occasions/graduation/">
+              <span class="occasion-icon">🎓</span>
+              <h3>Graduation</h3>
+              <p>The years that flew by, in three and a half minutes.</p>
+            </a>
+            <a class="occasion-card" href="occasions/baby/">
+              <span class="occasion-icon">👶</span>
+              <h3>New Baby</h3>
+              <p>Welcome, in a voice they'll hear every day.</p>
+            </a>
+            <a class="occasion-card" href="occasions/retirement/">
+              <span class="occasion-icon">🎉</span>
+              <h3>Retirement</h3>
+              <p>For the years they gave to everyone else.</p>
+            </a>
+            <a class="occasion-card" href="occasions/just-because/">
+              <span class="occasion-icon">💛</span>
+              <h3>Just Because</h3>
+              <p>No occasion required. Sometimes that's the point.</p>
+            </a>
+          </div>
+          <div class="center mt-lg">
+            <a class="btn btn-outline" href="occasions/">All occasions</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRICING TEASER ============ -->
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title">One price, nothing hidden</h2>
+            <p class="section-sub">
+              The full song, the private page, the quality check, and unlimited revisions. You see
+              the exact price before you pay.
+            </p>
+          </div>
+          <div class="center">
+            <div class="price-amount price-hero">$39<small> per song</small></div>
+            <p class="text-mid" class="prose-lead">
+              Most gift songs sell for $29–$39. Ours include a human pronunciation check and
+              unlimited revisions.
+            </p>
+            <a class="btn btn-primary btn-lg" href="pricing/">See what's included</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ TEASER ============ -->
+      <section class="section section-alt">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title">Frequently asked questions</h2>
+          </div>
+          <div class="wrap-narrow flush">
+            <div class="faq-item is-open">
+              <button class="faq-q" type="button">What is a custom song?</button>
+              <div class="faq-a">
+                <p>
+                  An original piece of music written specifically about one person and one story —
+                  their name, your memories together, the moment you want to celebrate. Unlike a
+                  playlist or a cover, no one else in the world has the same song.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button">How long does it take?</button>
+              <div class="faq-a">
+                <p>
+                  The lyric preview is immediate. The finished song follows a short production and
+                  quality-check pass after you approve the lyrics and pay.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button">Do I need to write anything myself?</button>
+              <div class="faq-a">
+                <p>
+                  No lyrics, no melodies — just answers. The questionnaire asks about your person,
+                  the occasion, and your memories; those details become the finished song.
+                </p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button">What if I don't like it?</button>
+              <div class="faq-a">
+                <p>
+                  Request a redo from your song page and describe what you'd like changed.
+                  Revisions are unlimited, and if it's still not right we make it right under our
+                  satisfaction guarantee.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="center mt-lg">
+            <a class="btn btn-outline" href="faq/">All questions</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section class="section">
+        <div class="wrap">
+          <div class="cta-band">
+            <h2>A gift they'll listen to on repeat</h2>
+            <p>
+              It takes about five minutes to share your story. Your song arrives in hours.
+            </p>
+            <a class="btn btn-primary btn-lg" href="create/">Start My Song</a>
+          </div>
+        </div>
+      </section>
+
     </main>
 
-    <footer class="sg-footer">
+    <footer class="site-footer">
       <div class="wrap">
-        <span>Song-Gen prototype — built on <a href="https://axiomshift.io">axiomshift.io</a>. No payments collected, no audio rendered.</span>
-        <span class="mono">Axiom Shift / song-service / pipeline</span>
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">♪ Song-Gen</div>
+            <p class="tiny text-dim">A personalized song, made for one person.<br>Built on <a href="https://axiomshift.io">axiomshift.io</a> by Axiom Shift.</p>
+          </div>
+          <div>
+            <h4>Product</h4>
+            <ul>
+              <li><a href="how-it-works/">How It Works</a></li>
+              <li><a href="pricing/">Pricing</a></li>
+              <li><a href="occasions/">Occasions</a></li>
+              <li><a href="samples/">Samples</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Support</h4>
+            <ul>
+              <li><a href="faq/">FAQ</a></li>
+              <li><a href="contact/">Contact</a></li>
+              <li><a href="track/">Track an Order</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="legal/privacy.html">Privacy Policy</a></li>
+              <li><a href="legal/terms.html">Terms of Service</a></li>
+              <li><a href="legal/refund.html">Refund Policy</a></li>
+              <li><a href="legal/accessibility.html">Accessibility</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Axiom Shift LLC. All rights reserved.</span>
+          <span class="tiny text-dim">Prototype — no payments are collected and no audio is rendered.</span>
+        </div>
       </div>
     </footer>
-
   </div>
 
-  <script src="js/songgen.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>

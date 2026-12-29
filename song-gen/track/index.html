@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track a Song-Gen order — check the status of a custom song from intake through production, quality check, and delivery.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Track an Order — Song-Gen</title>
+
+  <link rel="icon" type="image/png" href="../../images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="wrap">
+        <div class="site-header-inner">
+          <a class="site-brand" href="../">
+            <span class="brand-mark">♪</span>
+            <span class="brand-text">Song-Gen<small>by Axiom Shift</small></span>
+          </a>
+          <nav class="site-nav" aria-label="Main">
+            <a href="../how-it-works/">How It Works</a>
+            <a href="../pricing/">Pricing</a>
+            <a href="../faq/">FAQ</a>
+            <a href="../occasions/">Occasions</a>
+          </nav>
+          <a class="btn btn-primary btn-sm" href="../create/">Start My Song</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main">
+
+      <section class="hero wrap">
+        <span class="eyebrow">Order status</span>
+        <h1 class="hero-title">Track your order</h1>
+        <p class="hero-sub">
+          Enter the link we emailed you — or the order ID in it — to see where your song is in the
+          pipeline.
+        </p>
+      </section>
+
+      <section class="section flush-top">
+        <div class="wrap">
+          <div class="wrap-narrow flush">
+            <div class="card">
+              <form onsubmit="return false;" action="#" method="get">
+                <div class="field">
+                  <label class="label" for="t-id">Song page link or order ID</label>
+                  <input type="text" id="t-id" name="id" placeholder="https://axiomshift.io/song-gen/song/… or SG-000000">
+                </div>
+                <button class="btn btn-primary" type="submit" disabled>Check status</button>
+                <p class="tiny text-dim mt-md">
+                  Tracking is not connected in this prototype — no lookup is performed and nothing is
+                  submitted.
+                </p>
+              </form>
+            </div>
+          </div>
+
+          <div class="wrap-narrow mt-lg" class="flush">
+            <h2 class="section-title" class="stack-gap-sm">What the stages mean</h2>
+            <div class="step-grid">
+              <div class="card step-card">
+                <div class="step-num">1</div>
+                <h3>Intake</h3>
+                <p>You've answered the questionnaire and we have your details, memories, and pronunciation recording.</p>
+              </div>
+              <div class="card step-card">
+                <div class="step-num">2</div>
+                <h3>Lyrics</h3>
+                <p>Your lyrics and production direction are written and waiting for your approval.</p>
+              </div>
+              <div class="card step-card">
+                <div class="step-num">3</div>
+                <h3>Production</h3>
+                <p>You've approved and paid. The song is being rendered into finished audio.</p>
+              </div>
+              <div class="card step-card">
+                <div class="step-num">4</div>
+                <h3>Quality check</h3>
+                <p>The six gates run — validity, clipping, loudness, structure, lyric coverage, and name pronunciation.</p>
+              </div>
+              <div class="card step-card">
+                <div class="step-num">5</div>
+                <h3>Delivered</h3>
+                <p>Your private song page is live and ready to share.</p>
+              </div>
+              <div class="card step-card">
+                <div class="step-num">6</div>
+                <h3>Revisions</h3>
+                <p>Unlimited and free, for as long as you own the song.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="center mt-lg">
+            <p class="text-mid" class="prose-lead-sm">
+              Can't find the link? It looks like <span class="mono">https://axiomshift.io/song-gen/song/…</span>
+              and comes in the same email as your receipt.
+            </p>
+            <a class="btn btn-outline" href="../contact/">Contact support</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">♪ Song-Gen</div>
+            <p class="tiny text-dim">A personalized song, made for one person.<br>Built on <a href="https://axiomshift.io">axiomshift.io</a> by Axiom Shift.</p>
+          </div>
+          <div>
+            <h4>Product</h4>
+            <ul>
+              <li><a href="../how-it-works/">How It Works</a></li>
+              <li><a href="../pricing/">Pricing</a></li>
+              <li><a href="../occasions/">Occasions</a></li>
+              <li><a href="../samples/">Samples</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Support</h4>
+            <ul>
+              <li><a href="../faq/">FAQ</a></li>
+              <li><a href="../contact/">Contact</a></li>
+              <li><a href="../track/">Track an Order</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="../legal/privacy.html">Privacy Policy</a></li>
+              <li><a href="../legal/terms.html">Terms of Service</a></li>
+              <li><a href="../legal/refund.html">Refund Policy</a></li>
+              <li><a href="../legal/accessibility.html">Accessibility</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Axiom Shift LLC. All rights reserved.</span>
+          <span class="tiny text-dim">Prototype — no payments are collected and no audio is rendered.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../js/site.js"></script>
+</body>
+</html>

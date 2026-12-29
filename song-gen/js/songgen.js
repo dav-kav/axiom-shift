@@ -376,6 +376,82 @@
   }
 
   // ---------------------------------------------------------------
+  // API seam — the one place the front-end talks to the backend.
+  // Falls back to the local generator when the API is unreachable, so the
+  // prototype still works as a static file with no server running.
+  // ---------------------------------------------------------------
+  const API = (window.SONGGEN_API || '') + '/api';
+
+  async function apiPost(path, body) {
+    const res = await fetch(API + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error((data && (data.error || (data.errors && data.errors.join('; ')))) || ('HTTP ' + res.status));
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  // Turn the app's internal intake shape into the API's expected shape.
+  function intakePayload() {
+    const i = S.intake;
+    return {
+      subject: {
+        name: i.subject.name,
+        pronunciation: i.subject.pronunciation,
+        aka: i.subject.aka,
+        relationship: i.subject.relationship,
+        years: i.subject.years,
+        pronunciationTier: i.subject.pronunciationTier
+      },
+      occasion: { type: i.occasion.type, note: i.occasion.note },
+      style: {
+        genre: i.style.genre, vocal: i.style.vocal, tempo: i.style.tempo,
+        energy: i.style.energy, instrumentation: i.style.instrumentation,
+        exclude: i.style.exclude
+      },
+      memories: i.memories.map(m => ({ text: m.text, weight: m.weight })),
+      mustInclude: i.mustInclude.map(m => ({ text: m.text, verbatim: m.verbatim })),
+      mustAvoid: i.mustAvoid
+    };
+  }
+
+  // Map the API's preview shape onto the shape this app renders.
+  function previewFromApi(data) {
+    return {
+      title: data.title,
+      verses: data.verses,
+      coverage: data.coverage,
+      namePresent: data.namePresent,
+      caption: Object.assign({}, S.preview && S.preview.caption, data.caption),
+      structure: data.structure,
+      approxDuration: data.approxDuration,
+      clarifyingQuestions: data.clarifyingQuestions || [],
+      mock: !!data.mock,
+      notice: data.notice || ''
+    };
+  }
+
+  async function composePreview() {
+    try {
+      const data = await apiPost('/preview', { intake: intakePayload() });
+      return previewFromApi(data);
+    } catch (err) {
+      // API unreachable or rejected — fall back to the local generator and say so.
+      const local = generateLyrics();
+      local.notice = 'Offline preview (the composition service is not running).';
+      local.mock = true;
+      return local;
+    }
+  }
+
+  // ---------------------------------------------------------------
   // Mock QC pipeline — mirrors pipeline/qc.py (six gates)
   // ---------------------------------------------------------------
   const GATES = [
@@ -1089,7 +1165,12 @@
     const back = el('button', { class: 'btn btn-outline', type: 'button' }, '← Edit my answers');
     back.addEventListener('click', () => { S.screen = 'intake'; save(); render(); });
     const regen = el('button', { class: 'btn btn-ghost', type: 'button' }, 'Regenerate lyrics');
-    regen.addEventListener('click', () => { S.preview = generateLyrics(); save(); render(); });
+    regen.addEventListener('click', async () => {
+      regen.disabled = true;
+      regen.textContent = 'Rewriting…';
+      S.preview = await composePreview();
+      save(); render();
+    });
     const go = el('button', { class: 'btn btn-amber btn-lg', type: 'button' }, 'Approve & continue →');
     go.addEventListener('click', () => { S.screen = 'checkout'; save(); render(); });
     act.appendChild(back);
@@ -1472,12 +1553,13 @@
       }
       const next = el('button', { class: 'btn btn-amber', type: 'button' },
         S.step === 6 ? 'Preview the lyrics →' : 'Continue →');
-      next.addEventListener('click', () => {
+      next.addEventListener('click', async () => {
         if (validateStep(S.step).length) return;
         if (S.step < 6) {
           S.step++; S.maxStepReached = Math.max(S.maxStepReached, S.step); save(); render();
         } else {
-          S.preview = generateLyrics();
+          // Compose through the API seam; falls back to the local generator.
+          S.preview = await composePreview();
           S.screen = 'preview';
           save(); render();
         }
@@ -1512,5 +1594,5 @@
     });
   });
 
-  window.__songgen = { S: S, CFG: CFG, generateLyrics: generateLyrics, runPipeline: runPipeline, priceBreakdown: priceBreakdown, render: render, validateStep: validateStep };
+  window.__songgen = { S: S, CFG: CFG, generateLyrics: generateLyrics, composePreview: composePreview, apiPost: apiPost, intakePayload: intakePayload, runPipeline: runPipeline, priceBreakdown: priceBreakdown, render: render, validateStep: validateStep };
 })();

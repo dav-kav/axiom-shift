@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Song-Gen prototype — a personalized song made from a name, an occasion, and the small things only they would remember.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Song-Gen (prototype)</title>
+
+  <link rel="icon" type="image/png" href="../../images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/songgen.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="sg-header">
+      <div class="wrap">
+        <div class="sg-header-inner">
+          <a class="sg-brand" href="../">
+            <span class="sg-brand-mark">♪</span>
+            <span class="sg-brand-text">
+              Song-Gen
+              <small>by Axiom Shift</small>
+            </span>
+          </a>
+          <nav class="site-nav" aria-label="Main">
+            <a href="../how-it-works/">How It Works</a>
+            <a href="../pricing/">Pricing</a>
+            <a href="../faq/">FAQ</a>
+            <a href="../occasions/">Occasions</a>
+          </nav>
+          <div class="sg-header-actions">
+            <span class="pill pill-warn" title="This is a working prototype. No payments are collected and no audio is rendered.">PROTOTYPE</span>
+            <button class="btn btn-ghost btn-sm" id="sg-reset" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-body">
+      <div id="sg-stepper-wrap" class="wrap">
+        <div class="stepper" id="sg-stepper"></div>
+      </div>
+      <div class="wrap-narrow sg-page-title-bar">
+        <h1 id="sg-page-title" class="sg-page-title">Create your song</h1>
+        <p class="sg-page-sub">Answer six short steps. Your lyric preview is free — you only pay when the lyrics are right.</p>
+      </div>
+      <div id="sg-app" class="wrap"></div>
+    </main>
+
+    <footer class="sg-footer">
+      <div class="wrap">
+        <span>Song-Gen prototype — built on <a href="https://axiomshift.io">axiomshift.io</a>. No payments collected, no audio rendered.</span>
+        <span class="mono">Axiom Shift / song-service / pipeline</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../js/songgen.js"></script>
+</body>
+</html>

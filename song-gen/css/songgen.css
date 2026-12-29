@@ -512,3 +512,19 @@ audio { width: 100%; margin-top: 12px; filter: invert(0.92) hue-rotate(180deg); 
   .order-bar-inner { flex-wrap: wrap; }
   .curtain { min-height: 260px; }
 }
+
+/* ---------- Intake page heading ---------- */
+.sg-page-title-bar {
+  padding: 4px 24px 0;
+  margin-bottom: 28px;
+}
+.sg-page-title {
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.sg-page-sub {
+  color: var(--text-dim);
+  font-size: 0.94rem;
+  margin-bottom: 0;
+}
